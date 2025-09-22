@@ -4,19 +4,29 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
-    background-color: #f7f7f7;
+    min-height: 100vh;
+    background: #000;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .container {
     text-align: center;
+    position: relative;
+    z-index: 10;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
 }
 
 h1 {
     font-size: 36px;
     color: #8B4513;
     margin-top: 20px;
-    z-index: 1;
+    z-index: 10;
+    position: relative;
 }
 
 .flower-container {
@@ -26,21 +36,47 @@ h1 {
 }
 
 .flower {
-    width: 200px;
-    height: 200px;
+    width: 160px;
+    height: 160px;
     margin: 10px;
     position: relative;
+    display: inline-block;
 }
 
-.petal {
-    width: 45px;
+ .petal {
+    width: 40px;
     height: 90px;
-    background-color: #FFD700;
-    border-radius: 50%;
+    background: radial-gradient(ellipse at center 60%, #fff700 60%, #ffd700 100%);
+    border-radius: 60% 60% 60% 60% / 100% 100% 60% 60%;
     position: absolute;
-    top: 50%;
     left: 50%;
-    transform-origin: 0 100%;
+    top: 50%;
+    transform-origin: bottom center;
+    box-shadow: 0 2px 8px 0 #bfa80055;
+    opacity: 0.95;
+}
+.flower-center {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 48px;
+    height: 48px;
+    background: radial-gradient(circle at 60% 40%, #fffbe0 40%, #ffcf40 100%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 16px 2px #ffec80cc;
+    z-index: 2;
+    border: 2px solid #e6b800;
+}
+
+#star-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    display: block;
 }
 
 .p1 { transform: translate(-50%, -50%) rotate(0deg); }
@@ -77,5 +113,4 @@ h1 {
     /* Agrega una animación de entrada a los pétalos */
     animation: fadeInPetal 0.5s ease-in-out both;
 }
-
 

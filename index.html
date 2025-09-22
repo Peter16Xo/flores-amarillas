@@ -7,13 +7,55 @@
     <title>Flores Amarillas</title>
 </head>
 <body>
-    <div class="container">
-        <h1>Tal vez no sean reales, pero no te quedas sin tus flores amarillas</h1>
-        <h1>Te amo <3</h1>
-        <div class="flower-container">
-            <!-- Las flores se agregarán y eliminarán aquí mediante JavaScript -->
-        </div>
+        <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var startBtn = document.getElementById('start-btn');
+        var welcome = document.getElementById('welcome-screen');
+        var music = document.getElementById('bg-music');
+        var msg1 = document.getElementById('msg1');
+        var msg2 = document.getElementById('msg2');
+        var flowers = document.getElementById('flowers');
+        if (startBtn) {
+            startBtn.addEventListener('click', function() {
+                // Ocultar pantalla de bienvenida
+                welcome.style.display = 'none';
+                // Reproducir música
+                if (music && music.paused) {
+                    music.play().catch(()=>{});
+                }
+                // Hacer scroll suave a la sección principal
+                setTimeout(function() {
+                    document.querySelector('.container').scrollIntoView({behavior:'smooth'});
+                }, 100);
+                // Mostrar mensaje 1
+                setTimeout(function() {
+                    msg1.style.opacity = 1;
+                }, 700);
+                // Mostrar flores
+                setTimeout(function() {
+                    flowers.style.opacity = 1;
+                }, 1700);
+                // Mostrar mensaje 2
+                setTimeout(function() {
+                    msg2.style.opacity = 1;
+                }, 2500);
+            });
+        }
+    });
+</script>
+<audio id="bg-music" src="musica.mp3" autoplay loop hidden></audio>
+<div id="welcome-screen" style="position:fixed;z-index:1000;top:0;left:0;width:100vw;height:100vh;background:#000;display:flex;flex-direction:column;justify-content:center;align-items:center;">
+    <h1 style="color:#FFD700;font-size:2.5rem;margin-bottom:2rem;text-shadow:0 2px 8px #000">¡Bienvenida!</h1>
+    <button id="start-btn" style="font-size:2rem;padding:1rem 2.5rem;background:#FFD700;color:#222;border:none;border-radius:1.5rem;cursor:pointer;box-shadow:0 2px 8px #222;">Presiona aquí</button>
+</div>
+<div class="container">
+    <h1 id="msg1" style="opacity:0;transition:opacity 1s;">Toma, para que no te quedes sin tus flores amarillas :p </h1>
+    <h1 id="msg2" style="opacity:0;transition:opacity 1s;">Para la mas piernona, fan de Luna </h1>
+    <div class="flower-container" id="flowers" style="opacity:0;transition:opacity 1s;">
+        <!-- Las flores se agregarán y eliminarán aquí mediante JavaScript -->
     </div>
-    <script src="script.js"></script>
+</div>
+        <canvas id="star-canvas"></canvas>
+        <script src="script.js"></script>
 </body>
 </html>
